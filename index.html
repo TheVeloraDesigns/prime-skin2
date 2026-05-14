@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Skin Hub – Premium Device Skins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --gold: #D4AF37;
+    --gold-light: #e8cc6a;
+    --gold-dark: #b8962e;
+    --bg: #f5f5f5;
+    --deep: #2d2d2d;
+    --mid: #5a5a5a;
+    --light: #e8e8e8;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--deep); font-family: 'Jost', sans-serif; overflow-x: hidden; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--light); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ─── NAVBAR ─── */
+  .navbar {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(212,175,55,0.2);
+    transition: all 0.3s ease;
+  }
+  .navbar.scrolled { box-shadow: 0 4px 40px rgba(0,0,0,0.08); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 48px; max-width: 1400px; margin: 0 auto; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--deep); letter-spacing: 0.02em; }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); text-decoration: none; transition: color 0.3s; position: relative; }
+  .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--gold); transition: width 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta { background: var(--gold); color: white; padding: 10px 28px; border-radius: 2px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; text-decoration: none; display: inline-block; }
+  .nav-cta:hover { background: var(--gold-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(212,175,55,0.3); }
+
+  /* ─── HERO SLIDER ─── */
+  .hero { position: relative; width: 100%; height: 100vh; min-height: 600px; overflow: hidden; background: #1a1a1a; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; display: flex; align-items: center; justify-content: center; }
+  .slide.active { opacity: 1; }
+  .slide img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+  .slide-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.4) 100%); }
+  .hero-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 10; width: 90%; }
+  .hero-badge { display: inline-block; font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(212,175,55,0.5); padding: 6px 20px; margin-bottom: 20px; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 8vw, 7rem); font-weight: 900; color: white; line-height: 1; margin-bottom: 16px; }
+  .hero-title .gold { color: var(--gold); }
+  .hero-sub { font-size: clamp(0.9rem, 2vw, 1.1rem); color: rgba(255,255,255,0.8); letter-spacing: 0.08em; margin-bottom: 40px; font-weight: 300; }
+  .hero-btn { background: var(--gold); color: white; padding: 16px 48px; border: none; font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; cursor: pointer; transition: all 0.4s; text-decoration: none; display: inline-block; margin: 0 8px; }
+  .hero-btn:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,175,55,0.4); }
+  .hero-btn.outline { background: transparent; border: 1px solid rgba(255,255,255,0.6); color: white; }
+  .hero-btn.outline:hover { background: white; color: var(--deep); }
+  .slider-dots { position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 20; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.3s; border: none; }
+  .dot.active { background: var(--gold); transform: scale(1.3); }
+  .slider-progress { position: absolute; bottom: 0; left: 0; height: 3px; background: var(--gold); transition: width 0.1s linear; z-index: 20; }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap { background: var(--gold); padding: 12px 0; overflow: hidden; }
+  .marquee-track { display: flex; animation: marquee 20s linear infinite; white-space: nowrap; }
+  .marquee-item { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: white; font-weight: 600; padding: 0 40px; }
+  .marquee-sep { color: rgba(255,255,255,0.5); margin: 0 10px; }
+  @keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+
+  /* ─── SECTION HEADERS ─── */
+  .section-label { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; font-weight: 600; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; color: var(--deep); line-height: 1.2; margin-bottom: 16px; }
+  .section-desc { color: var(--mid); line-height: 1.8; font-size: 0.95rem; font-weight: 300; max-width: 600px; }
+  .gold-line { width: 60px; height: 2px; background: var(--gold); margin: 20px 0; }
+
+  /* ─── ABOUT ─── */
+  .about-section { padding: 100px 48px; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-img-wrap { position: relative; }
+  .about-img-wrap img { width: 100%; border-radius: 2px; }
+  .about-badge { position: absolute; bottom: -24px; right: -24px; background: var(--gold); color: white; padding: 28px; text-align: center; }
+  .about-badge .num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; display: block; }
+  .about-badge .lbl { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; }
+  .stat-row { display: flex; gap: 40px; margin-top: 40px; }
+  .stat { border-left: 2px solid var(--gold); padding-left: 16px; }
+  .stat .n { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+  .stat .l { font-size: 0.78rem; letter-spacing: 0.1em; color: var(--mid); text-transform: uppercase; }
+
+  /* ─── FEATURES ─── */
+  .features-strip { background: var(--deep); padding: 60px 48px; }
+  .features-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .feat-card { background: #3a3a3a; padding: 40px 32px; text-align: center; transition: all 0.3s; }
+  .feat-card:hover { background: var(--gold); }
+  .feat-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+  .feat-card h3 { font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase; color: white; margin-bottom: 8px; font-weight: 600; }
+  .feat-card p { font-size: 0.8rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+  .feat-card:hover p { color: rgba(255,255,255,0.85); }
+
+  /* ─── BRANDS SECTION ─── */
+  .brands-section { padding: 80px 48px; max-width: 1400px; margin: 0 auto; }
+  .brand-tabs { display: flex; gap: 0; margin: 40px 0 48px; border-bottom: 1px solid var(--light); }
+  .brand-tab { padding: 16px 32px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; cursor: pointer; color: var(--mid); border-bottom: 2px solid transparent; transition: all 0.3s; background: none; border-top: none; border-left: none; border-right: none; }
+  .brand-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .brand-tab:hover { color: var(--deep); }
+  .brand-panel { display: none; }
+  .brand-panel.active { display: block; }
+
+  /* Brand header with logo */
+  .brand-header { display: flex; align-items: center; gap: 24px; margin-bottom: 36px; padding: 24px 32px; background: white; border: 1px solid var(--light); border-radius: 2px; }
+  .brand-logo { height: 40px; width: auto; object-fit: contain; filter: grayscale(1); transition: filter 0.3s; }
+  .brand-header:hover .brand-logo { filter: none; }
+  .brand-logo-name { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--deep); }
+
+  /* Model grid */
+  .models-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .model-card { background: white; border: 1px solid var(--light); padding: 28px 20px; text-align: center; cursor: pointer; transition: all 0.35s; position: relative; overflow: hidden; text-decoration: none; display: block; }
+  .model-card::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg, var(--gold), var(--gold-dark)); opacity: 0; transition: opacity 0.3s; }
+  .model-card:hover::before { opacity: 1; }
+  .model-card:hover .model-name, .model-card:hover .model-sub { color: white; }
+  .model-card:hover .model-icon { filter: invert(1); }
+  .model-icon { width: 56px; height: 56px; object-fit: contain; margin: 0 auto 16px; display: block; position: relative; z-index: 1; filter: grayscale(0.3); transition: filter 0.3s; }
+  .model-name { font-weight: 600; font-size: 0.9rem; color: var(--deep); position: relative; z-index: 1; transition: color 0.3s; }
+  .model-sub { font-size: 0.72rem; color: var(--mid); letter-spacing: 0.08em; margin-top: 4px; position: relative; z-index: 1; transition: color 0.3s; }
+  .model-badge { position: absolute; top: 10px; right: 10px; background: var(--gold); color: white; font-size: 0.6rem; letter-spacing: 0.1em; padding: 3px 8px; font-weight: 600; z-index: 2; }
+
+  /* ─── CUSTOMIZER ─── */
+  .customizer-section { padding: 100px 48px; background: white; }
+  .customizer-inner { max-width: 1200px; margin: 0 auto; }
+  .customizer-grid { display: grid; grid-template-columns: 1fr 400px; gap: 80px; align-items: start; margin-top: 60px; }
+  .mockup-stage { position: relative; display: flex; justify-content: center; align-items: center; min-height: 500px; }
+  .mockup-wrap { position: relative; display: inline-block; }
+  .mockup-device { width: 240px; position: relative; z-index: 2; drop-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .mockup-skin { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 220px; z-index: 1; opacity: 0.85; border-radius: 28px; transition: all 0.4s ease; }
+  .device-selector { display: flex; gap: 12px; margin-bottom: 32px; flex-wrap: wrap; }
+  .dev-btn { padding: 10px 20px; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; cursor: pointer; border: 1px solid var(--light); background: white; color: var(--mid); transition: all 0.3s; }
+  .dev-btn.active { background: var(--deep); color: white; border-color: var(--deep); }
+  .skin-swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .swatch { cursor: pointer; border: 2px solid transparent; transition: all 0.3s; border-radius: 2px; overflow: hidden; position: relative; }
+  .swatch.active { border-color: var(--gold); }
+  .swatch img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .swatch-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; padding: 6px; background: var(--light); color: var(--mid); font-weight: 600; }
+  .price-tag { display: flex; align-items: baseline; gap: 8px; margin: 24px 0; }
+  .price-main { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--gold); }
+  .price-orig { font-size: 1rem; color: var(--mid); text-decoration: line-through; }
+  .price-save { font-size: 0.75rem; background: #e8f5e9; color: #2e7d32; padding: 3px 10px; font-weight: 600; }
+  .add-cart-btn { width: 100%; background: var(--gold); color: white; padding: 18px; font-size: 0.82rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; cursor: pointer; border: none; transition: all 0.4s; margin-bottom: 12px; }
+  .add-cart-btn:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,175,55,0.35); }
+  .wishlist-btn { width: 100%; background: transparent; color: var(--deep); padding: 16px; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; cursor: pointer; border: 1px solid var(--light); transition: all 0.3s; }
+  .wishlist-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testi-section { padding: 100px 48px; background: var(--bg); }
+  .testi-grid { max-width: 1200px; margin: 60px auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .testi-card { background: white; padding: 36px; border-left: 3px solid var(--gold); position: relative; }
+  .stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 16px; letter-spacing: 2px; }
+  .testi-text { font-size: 0.9rem; line-height: 1.8; color: var(--mid); font-style: italic; margin-bottom: 20px; font-family: 'Cormorant Garamond', serif; font-size: 1rem; }
+  .testi-author { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--deep); }
+  .testi-device { font-size: 0.68rem; color: var(--gold); letter-spacing: 0.08em; margin-top: 2px; }
+
+  /* ─── TRUST BADGES ─── */
+  .trust-section { background: var(--deep); padding: 60px 48px; }
+  .trust-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 40px; text-align: center; }
+  .trust-item { }
+  .trust-icon { font-size: 1.8rem; margin-bottom: 12px; }
+  .trust-label { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.6); font-weight: 500; }
+
+  /* ─── FOOTER ─── */
+  footer { background: #1a1a1a; padding: 80px 48px 40px; }
+  .footer-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: white; margin-bottom: 16px; }
+  .footer-logo span { color: var(--gold); }
+  .footer-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.8; margin-bottom: 24px; }
+  .footer-social { display: flex; gap: 12px; }
+  .soc-btn { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); font-size: 0.8rem; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+  .soc-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; font-weight: 600; }
+  .footer-col a { display: block; font-size: 0.83rem; color: rgba(255,255,255,0.45); text-decoration: none; margin-bottom: 10px; transition: color 0.3s; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom { max-width: 1400px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+  .footer-pay { display: flex; gap: 8px; }
+  .pay-badge { background: rgba(255,255,255,0.08); padding: 4px 12px; font-size: 0.68rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.4); border-radius: 2px; }
+
+  /* ─── PRODUCT PAGE ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+  #home-page { display: block; }
+
+  .product-page { min-height: 100vh; padding-top: 80px; }
+  .product-header { background: var(--deep); padding: 60px 48px; }
+  .product-header-inner { max-width: 1200px; margin: 0 auto; }
+  .breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .breadcrumb a { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.5); text-decoration: none; cursor: pointer; }
+  .breadcrumb a:hover { color: var(--gold); }
+  .breadcrumb-sep { color: rgba(255,255,255,0.3); }
+  .product-header h1 { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: white; font-weight: 700; }
+  .product-header p { color: rgba(255,255,255,0.6); margin-top: 8px; font-size: 0.9rem; }
+
+  .product-grid-section { padding: 60px 48px; max-width: 1400px; margin: 0 auto; }
+  .product-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+  .product-card { background: white; border: 1px solid var(--light); overflow: hidden; transition: all 0.35s; cursor: pointer; }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); border-color: var(--gold); }
+  .product-card-img { aspect-ratio: 4/3; overflow: hidden; background: var(--bg); display: flex; align-items: center; justify-content: center; position: relative; }
+  .product-card-img img { width: 100%; height: 100%; object-fit: contain; padding: 20px; transition: transform 0.4s; }
+  .product-card:hover .product-card-img img { transform: scale(1.05); }
+  .product-card-body { padding: 20px; }
+  .product-card-name { font-weight: 600; font-size: 0.95rem; color: var(--deep); margin-bottom: 6px; }
+  .product-card-sub { font-size: 0.78rem; color: var(--mid); }
+  .product-card-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); font-weight: 700; margin-top: 12px; }
+  .quick-add { width: 100%; background: var(--deep); color: white; padding: 12px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; cursor: pointer; border: none; transition: all 0.3s; margin-top: 12px; }
+  .quick-add:hover { background: var(--gold); }
+
+  /* Laptop mockup placeholder */
+  .laptop-mockup { width: 340px; }
+  .phone-mockup { width: 200px; }
+
+  /* Filter bar */
+  .filter-bar { display: flex; gap: 12px; margin-bottom: 32px; flex-wrap: wrap; align-items: center; }
+  .filter-chip { padding: 8px 20px; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; cursor: pointer; border: 1px solid var(--light); background: white; color: var(--mid); transition: all 0.3s; border-radius: 20px; }
+  .filter-chip.active { background: var(--gold); color: white; border-color: var(--gold); }
+  .filter-chip:hover { border-color: var(--gold); color: var(--gold); }
+  .result-count { font-size: 0.82rem; color: var(--mid); margin-left: auto; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 32px; right: 32px; background: var(--deep); color: white; padding: 16px 28px; font-size: 0.82rem; letter-spacing: 0.08em; z-index: 9999; transform: translateY(100px); opacity: 0; transition: all 0.4s; border-left: 3px solid var(--gold); }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* Animations */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  .fade-up { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* CART BADGE */
+  .cart-btn { position: relative; background: none; border: none; cursor: pointer; color: var(--deep); font-size: 1.1rem; }
+  .cart-count { position: absolute; top: -8px; right: -8px; background: var(--gold); color: white; width: 18px; height: 18px; border-radius: 50%; font-size: 0.6rem; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+  /* Mobile hamburger */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+  .hamburger span { width: 24px; height: 1.5px; background: var(--deep); transition: all 0.3s; display: block; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .about-section { grid-template-columns: 1fr; gap: 48px; }
+    .customizer-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .testi-grid { grid-template-columns: 1fr 1fr; }
+    .trust-inner { grid-template-columns: repeat(3, 1fr); }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .nav-inner { padding: 14px 20px; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-title { font-size: 2.6rem; }
+    .about-section, .brands-section, .customizer-section, .testi-section, .trust-section, .product-grid-section { padding: 60px 20px; }
+    .features-strip { padding: 40px 20px; }
+    footer { padding: 60px 20px 30px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .trust-inner { grid-template-columns: repeat(2, 1fr); }
+    .product-header { padding: 40px 20px; }
+    .product-header h1 { font-size: 2rem; }
+    .brand-tab { padding: 12px 16px; font-size: 0.7rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="logo" onclick="showPage('home')">Prime <span>Skin</span> Hub</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#brands">Shop</a></li>
+      <li><a href="#customizer">Customizer</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <button class="cart-btn" onclick="toggleCart()">🛒 <span class="cart-count" id="cart-count">0</span></button>
+      <a href="#brands" class="nav-cta">Shop Now</a>
+      <button class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home-page" class="page active">
+
+  <!-- HERO SLIDER -->
+  <section class="hero" id="hero">
+    <div class="slide active">
+      <img src="https://i.postimg.cc/XJNS6SHz/file-00000000212871faaaf70b29a67410af.png" alt="Prime Skin Hub - Premium Laptop Skins">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://i.postimg.cc/bvTWTVyn/file-00000000715c71fab5b8d7066335f106.png" alt="Prime Skin Hub - Mobile Skins">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://i.postimg.cc/5t1D8WVH/file-0000000080fc7207bbda23f413a912c4.png" alt="Prime Skin Hub - Custom Designs">
+      <div class="slide-overlay"></div>
+    </div>
+    <div class="slide">
+      <img src="https://i.postimg.cc/5t1D8WVH/file-0000000080fc7207bbda23f413a912c4.png" alt="Prime Skin Hub - Premium Collection">
+      <div class="slide-overlay"></div>
+    </div>
+
+    <div class="hero-text">
+      <div class="hero-badge">✦ Premium Device Skins ✦</div>
+      <h1 class="hero-title">Prime <span class="gold">Skin</span> Hub</h1>
+      <p class="hero-sub">Redefine Your Device. Elevate Your Style.</p>
+      <a href="#brands" class="hero-btn">Explore Collection</a>
+      <a href="#customizer" class="hero-btn outline">Customise Now</a>
+    </div>
+
+    <div class="slider-dots">
+      <button class="dot active" onclick="goToSlide(0)"></button>
+      <button class="dot" onclick="goToSlide(1)"></button>
+      <button class="dot" onclick="goToSlide(2)"></button>
+      <button class="dot" onclick="goToSlide(3)"></button>
+    </div>
+    <div class="slider-progress" id="slider-progress"></div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track" id="marquee-track">
+      <span class="marquee-item">Premium Laptop Skins</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Mobile Skins</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Custom Designs</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Anti-Scratch Protection</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Bubble-Free Application</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Residue-Free Removal</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Made In India</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Pan-India Delivery</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Premium Laptop Skins</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Mobile Skins</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Custom Designs</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Anti-Scratch Protection</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Bubble-Free Application</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Residue-Free Removal</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Made In India</span><span class="marquee-sep">✦</span>
+      <span class="marquee-item">Pan-India Delivery</span><span class="marquee-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="about-img-wrap fade-up">
+      <img src="https://i.postimg.cc/bvTWTVyn/file-00000000715c71fab5b8d7066335f106.png" alt="About Prime Skin Hub" style="border-radius:2px; box-shadow: 0 20px 60px rgba(0,0,0,0.12);">
+      <div class="about-badge">
+        <span class="num">5★</span>
+        <span class="lbl">Rated by Customers</span>
+      </div>
+    </div>
+    <div class="fade-up">
+      <p class="section-label">About Us</p>
+      <h2 class="section-title">The Standard of<br>Protection</h2>
+      <div class="gold-line"></div>
+      <p class="section-desc">Prime Skin Hub is India's premier destination for ultra-premium device skins. Every skin is precision-cut, crafted from military-grade 3M vinyl, and designed to transform your device into a personal statement.</p>
+      <p class="section-desc" style="margin-top:16px;">From MacBook Pro to iPhone 16, Galaxy S25 to Redmi Note — we cover every device with unmatched precision and breathtaking design.</p>
+      <div class="stat-row">
+        <div class="stat"><span class="n">50K+</span><span class="l">Happy Customers</span></div>
+        <div class="stat"><span class="n">500+</span><span class="l">Design Variants</span></div>
+        <div class="stat"><span class="n">100%</span><span class="l">Bubble-Free</span></div>
+      </div>
+      <a href="#brands" class="hero-btn" style="display:inline-block;margin-top:36px;text-decoration:none;color:white;">Shop Collection →</a>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <div class="features-strip">
+    <div class="features-grid">
+      <div class="feat-card fade-up">
+        <span class="feat-icon">🎯</span>
+        <h3>Precision Cut</h3>
+        <p>Laser-cut to exact device dimensions. Every port, camera, and button perfectly aligned.</p>
+      </div>
+      <div class="feat-card fade-up">
+        <span class="feat-icon">🛡️</span>
+        <h3>Military-Grade Vinyl</h3>
+        <p>Premium 3M vinyl that protects against scratches, dust, and everyday wear without bulk.</p>
+      </div>
+      <div class="feat-card fade-up">
+        <span class="feat-icon">✨</span>
+        <h3>Bubble-Free</h3>
+        <p>Air-release technology ensures a perfectly smooth finish every single time.</p>
+      </div>
+      <div class="feat-card fade-up">
+        <span class="feat-icon">🔄</span>
+        <h3>Residue-Free Removal</h3>
+        <p>Peel off cleanly whenever you want — zero adhesive residue, zero damage.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANDS / SHOP SECTION -->
+  <section id="brands" class="brands-section">
+    <div class="fade-up" style="text-align:center;">
+      <p class="section-label">Shop By Brand</p>
+      <h2 class="section-title">Find Your Device</h2>
+      <div class="gold-line" style="margin:20px auto;"></div>
+      <p class="section-desc" style="margin:0 auto;">Choose your device brand and model to explore perfectly fitted skins.</p>
+    </div>
+
+    <!-- TABS: Mobiles / Laptops -->
+    <div class="brand-tabs">
+      <button class="brand-tab active" onclick="switchCategory('mobiles')">📱 Mobile Skins</button>
+      <button class="brand-tab" onclick="switchCategory('laptops')">💻 Laptop Skins</button>
+    </div>
+
+    <!-- MOBILES PANEL -->
+    <div id="panel-mobiles" class="brand-panel active">
+      <!-- Apple Mobiles -->
+      <div class="brand-header">
+        <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="brand-logo" alt="Apple">
+        <span class="brand-logo-name">Apple iPhone</span>
+        <span style="margin-left:auto;font-size:0.75rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;">24 Models Available</span>
+      </div>
+      <div class="models-grid" style="margin-bottom:48px;">
+        <div class="model-card" onclick="openModel('apple-mobile','iPhone 16 Pro Max')">
+          <span class="model-badge">New</span>
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="iPhone 16 Pro Max">
+          <div class="model-name">iPhone 16 Pro Max</div>
+          <div class="model-sub">From ₹499</div>
+        </div>
+        <div class="model-card" onclick="openModel('apple-mobile','iPhone 16 Pro')">
+          <span class="model-badge">New</span>
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="">
+          <div class="model-name">iPhone 16 Pro</div>
+          <div class="model-sub">From ₹499</div>
+        </div>
+        <div class="model-card" onclick="openModel('apple-mobile','iPhone 16')">
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="">
+          <div class="model-name">iPhone 16</div>
+          <div class="model-sub">From ₹449</div>
+        </div>
+        <div class="model-card" onclick="openModel('apple-mobile','iPhone 15 Pro Max')">
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="">
+          <div class="model-name">iPhone 15 Pro Max</div>
+          <div class="model-sub">From ₹449</div>
+        </div>
+        <div class="model-card" onclick="openModel('apple-mobile','iPhone 15 Pro')">
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="">
+          <div class="model-name">iPhone 15 Pro</div>
+          <div class="model-sub">From ₹449</div>
+        </div>
+        <div class="model-card" onclick="openModel('apple-mobile','iPhone 15')">
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="">
+          <div class="model-name">iPhone 15</div>
+          <div class="model-sub">From ₹399</div>
+        </div>
+        <div class="model-card" onclick="openModel('apple-mobile','iPhone 14 Pro Max')">
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="">
+          <div class="model-name">iPhone 14 Pro Max</div>
+          <div class="model-sub">From ₹399</div>
+        </div>
+        <div class="model-card" onclick="openModel('apple-mobile','iPhone 14')">
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="">
+          <div class="model-name">iPhone 14</div>
+          <div class="model-sub">From ₹349</div>
+        </div>
+      </div>
+
+      <!-- Samsung Mobiles -->
+      <div class="brand-header">
+        <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="brand-logo" alt="Samsung">
+        <span class="brand-logo-name">Samsung Galaxy</span>
+        <span style="margin-left:auto;font-size:0.75rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;">30+ Models Available</span>
+      </div>
+      <div class="models-grid" style="margin-bottom:48px;">
+        <div class="model-card" onclick="openModel('samsung-mobile','Galaxy S25 Ultra')">
+          <span class="model-badge">Hot</span>
+          <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="model-icon" alt="">
+          <div class="model-name">Galaxy S25 Ultra</div>
+          <div class="model-sub">From ₹499</div>
+        </div>
+        <div class="model-card" onclick="openModel('samsung-mobile','Galaxy S25+')">
+          <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="model-icon" alt="">
+          <div class="model-name">Galaxy S25+</div>
+          <div class="model-sub">From ₹449</div>
+        </div>
+        <div class="model-card" onclick="openModel('samsung-mobile','Galaxy S25')">
+          <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="model-icon" alt="">
+          <div class="model-name">Galaxy S25</div>
+          <div class="model-sub">From ₹449</div>
+        </div>
+        <div class="model-card" onclick="openModel('samsung-mobile','Galaxy A55')">
+          <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="model-icon" alt="">
+          <div class="model-name">Galaxy A55</div>
+          <div class="model-sub">From ₹399</div>
+        </div>
+        <div class="model-card" onclick="openModel('samsung-mobile','Galaxy A35')">
+          <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="model-icon" alt="">
+          <div class="model-name">Galaxy A35</div>
+          <div class="model-sub">From ₹349</div>
+        </div>
+        <div class="model-card" onclick="openModel('samsung-mobile','Galaxy M55')">
+          <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="model-icon" alt="">
+          <div class="model-name">Galaxy M55</div>
+          <div class="model-sub">From ₹349</div>
+        </div>
+        <div class="model-card" onclick="openModel('samsung-mobile','Galaxy F55')">
+          <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="model-icon" alt="">
+          <div class="model-name">Galaxy F55</div>
+          <div class="model-sub">From ₹299</div>
+        </div>
+        <div class="model-card" onclick="openModel('samsung-mobile','Galaxy S24 Ultra')">
+          <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="model-icon" alt="">
+          <div class="model-name">Galaxy S24 Ultra</div>
+          <div class="model-sub">From ₹449</div>
+        </div>
+      </div>
+
+      <!-- Redmi / Xiaomi -->
+      <div class="brand-header">
+        <img src="https://i.postimg.cc/44pKfj5R/960px-Xiaomi-logo-svg.png" class="brand-logo" alt="Xiaomi/Redmi">
+        <span class="brand-logo-name">Redmi / Xiaomi</span>
+        <span style="margin-left:auto;font-size:0.75rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;">40+ Models Available</span>
+      </div>
+      <div class="models-grid">
+        <div class="model-card" onclick="openModel('redmi-mobile','Redmi Note 14 Pro+')">
+          <span class="model-badge">New</span>
+          <img src="https://i.postimg.cc/44pKfj5R/960px-Xiaomi-logo-svg.png" class="model-icon" alt="">
+          <div class="model-name">Redmi Note 14 Pro+</div>
+          <div class="model-sub">From ₹399</div>
+        </div>
+        <div class="model-card" onclick="openModel('redmi-mobile','Redmi Note 14 Pro')">
+          <img src="https://i.postimg.cc/44pKfj5R/960px-Xiaomi-logo-svg.png" class="model-icon" alt="">
+          <div class="model-name">Redmi Note 14 Pro</div>
+          <div class="model-sub">From ₹349</div>
+        </div>
+        <div class="model-card" onclick="openModel('redmi-mobile','Redmi Note 14')">
+          <img src="https://i.postimg.cc/44pKfj5R/960px-Xiaomi-logo-svg.png" class="model-icon" alt="">
+          <div class="model-name">Redmi Note 14</div>
+          <div class="model-sub">From ₹299</div>
+        </div>
+        <div class="model-card" onclick="openModel('redmi-mobile','Xiaomi 14 Ultra')">
+          <img src="https://i.postimg.cc/44pKfj5R/960px-Xiaomi-logo-svg.png" class="model-icon" alt="">
+          <div class="model-name">Xiaomi 14 Ultra</div>
+          <div class="model-sub">From ₹449</div>
+        </div>
+        <div class="model-card" onclick="openModel('redmi-mobile','Xiaomi 14')">
+          <img src="https://i.postimg.cc/44pKfj5R/960px-Xiaomi-logo-svg.png" class="model-icon" alt="">
+          <div class="model-name">Xiaomi 14</div>
+          <div class="model-sub">From ₹399</div>
+        </div>
+        <div class="model-card" onclick="openModel('redmi-mobile','Redmi 13C')">
+          <img src="https://i.postimg.cc/44pKfj5R/960px-Xiaomi-logo-svg.png" class="model-icon" alt="">
+          <div class="model-name">Redmi 13C</div>
+          <div class="model-sub">From ₹249</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LAPTOPS PANEL -->
+    <div id="panel-laptops" class="brand-panel">
+      <!-- Apple Laptops -->
+      <div class="brand-header">
+        <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="brand-logo" alt="Apple">
+        <span class="brand-logo-name">Apple MacBook</span>
+      </div>
+      <div class="models-grid" style="margin-bottom:48px;">
+        <div class="model-card" onclick="openModel('apple-laptop','MacBook Pro 16\" M4')">
+          <span class="model-badge">New</span>
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="">
+          <div class="model-name">MacBook Pro 16" M4</div>
+          <div class="model-sub">From ₹799</div>
+        </div>
+        <div class="model-card" onclick="openModel('apple-laptop','MacBook Pro 14\" M4')">
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="">
+          <div class="model-name">MacBook Pro 14" M4</div>
+          <div class="model-sub">From ₹749</div>
+        </div>
+        <div class="model-card" onclick="openModel('apple-laptop','MacBook Air 15\" M3')">
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="">
+          <div class="model-name">MacBook Air 15" M3</div>
+          <div class="model-sub">From ₹699</div>
+        </div>
+        <div class="model-card" onclick="openModel('apple-laptop','MacBook Air 13\" M3')">
+          <img src="https://i.postimg.cc/kX5j3NQQ/1280px-Apple-logo-grey-svg.png" class="model-icon" alt="">
+          <div class="model-name">MacBook Air 13" M3</div>
+          <div class="model-sub">From ₹649</div>
+        </div>
+      </div>
+
+      <!-- Samsung Laptops -->
+      <div class="brand-header">
+        <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="brand-logo" alt="Samsung">
+        <span class="brand-logo-name">Samsung Galaxy Book</span>
+      </div>
+      <div class="models-grid" style="margin-bottom:48px;">
+        <div class="model-card" onclick="openModel('samsung-laptop','Galaxy Book4 Pro 360')">
+          <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="model-icon" alt="">
+          <div class="model-name">Galaxy Book4 Pro 360</div>
+          <div class="model-sub">From ₹749</div>
+        </div>
+        <div class="model-card" onclick="openModel('samsung-laptop','Galaxy Book4 Ultra')">
+          <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="model-icon" alt="">
+          <div class="model-name">Galaxy Book4 Ultra</div>
+          <div class="model-sub">From ₹799</div>
+        </div>
+        <div class="model-card" onclick="openModel('samsung-laptop','Galaxy Book3 Pro')">
+          <img src="https://i.postimg.cc/13GVv28r/In-Shot-20260514-183759160.png" class="model-icon" alt="">
+          <div class="model-name">Galaxy Book3 Pro</div>
+          <div class="model-sub">From ₹649</div>
+        </div>
+      </div>
+
+      <!-- HP Laptops -->
+      <div class="brand-header">
+        <img src="https://i.postimg.cc/j2SBFpqG/1280px-HP-logo-2012-svg.png" class="brand-logo" alt="HP">
+        <span class="brand-logo-name">HP Laptops</span>
+      </div>
+      <div class="models-grid">
+        <div class="model-card" onclick="openModel('hp-laptop','HP Spectre x360 14')">
+          <span class="model-badge">Hot</span>
+          <img src="https://i.postimg.cc/j2SBFpqG/1280px-HP-logo-2012-svg.png" class="model-icon" alt="">
+          <div class="model-name">HP Spectre x360 14</div>
+          <div class="model-sub">From ₹699</div>
+        </div>
+        <div class="model-card" onclick="openModel('hp-laptop','HP Envy 16')">
+          <img src="https://i.postimg.cc/j2SBFpqG/1280px-HP-logo-2012-svg.png" class="model-icon" alt="">
+          <div class="model-name">HP Envy 16</div>
+          <div class="model-sub">From ₹649</div>
+        </div>
+        <div class="model-card" onclick="openModel('hp-laptop','HP Victus 16')">
+          <img src="https://i.postimg.cc/j2SBFpqG/1280px-HP-logo-2012-svg.png" class="model-icon" alt="">
+          <div class="model-name">HP Victus 16</div>
+          <div class="model-sub">From ₹549</div>
+        </div>
+        <div class="model-card" onclick="openModel('hp-laptop','HP Pavilion 15')">
+          <img src="https://i.postimg.cc/j2SBFpqG/1280px-HP-logo-2012-svg.png" class="model-icon" alt="">
+          <div class="model-name">HP Pavilion 15</div>
+          <div class="model-sub">From ₹499</div>
+        </div>
+        <div class="model-card" onclick="openModel('hp-laptop','HP Omen 16')">
+          <img src="https://i.postimg.cc/j2SBFpqG/1280px-HP-logo-2012-svg.png" class="model-icon" alt="">
+          <div class="model-name">HP Omen 16</div>
+          <div class="model-sub">From ₹599</div>
+        </div>
+        <div class="model-card" onclick="openModel('hp-laptop','HP EliteBook 840')">
+          <img src="https://i.postimg.cc/j2SBFpqG/1280px-HP-logo-2012-svg.png" class="model-icon" alt="">
+          <div class="model-name">HP EliteBook 840</div>
+          <div class="model-sub">From ₹649</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMIZER SECTION -->
+  <section id="customizer" class="customizer-section">
+    <div class="customizer-inner">
+      <div style="text-align:center;" class="fade-up">
+        <p class="section-label">Skin Your Device</p>
+        <h2 class="section-title">Design Your Perfect Skin</h2>
+        <div class="gold-line" style="margin:20px auto;"></div>
+        <p class="section-desc" style="margin:0 auto;">Select a device, pick a design, and see your skin come alive in real-time.</p>
+      </div>
+      <div class="customizer-grid">
+        <!-- Mockup Stage -->
+        <div style="position:relative;">
+          <div class="device-selector">
+            <button class="dev-btn active" onclick="switchDevice('phone')">📱 Phone</button>
+            <button class="dev-btn" onclick="switchDevice('laptop')">💻 Laptop</button>
+          </div>
+          <div class="mockup-stage">
+            <!-- Phone mockup -->
+            <div id="phone-mockup" class="mockup-wrap" style="position:relative;">
+              <svg width="240" height="490" viewBox="0 0 240 490" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="232" height="482" rx="36" fill="#1a1a1a" stroke="#444" stroke-width="1.5"/>
+                <rect x="10" y="10" width="220" height="470" rx="32" fill="#111"/>
+                <!-- Dynamic Island -->
+                <rect x="85" y="18" width="70" height="22" rx="11" fill="#000"/>
+                <!-- Screen -->
+                <rect x="14" y="42" width="212" height="408" rx="26" fill="#1e1e2e"/>
+                <!-- Buttons -->
+                <rect x="0" y="100" width="3" height="40" rx="1.5" fill="#333"/>
+                <rect x="0" y="150" width="3" height="60" rx="1.5" fill="#333"/>
+                <rect x="237" y="130" width="3" height="70" rx="1.5" fill="#333"/>
+                <!-- Home bar -->
+                <rect x="90" y="465" width="60" height="4" rx="2" fill="#444"/>
+              </svg>
+              <!-- Skin layer -->
+              <div id="phone-skin-layer" style="position:absolute;top:42px;left:14px;width:212px;height:408px;border-radius:26px;overflow:hidden;z-index:5;transition:all 0.4s;background:linear-gradient(135deg,#D4AF37 0%,#f0d060 50%,#b8962e 100%);opacity:0.9;">
+                <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+                  <span style="font-family:'Playfair Display',serif;font-size:0.8rem;color:rgba(255,255,255,0.7);letter-spacing:0.2em;text-transform:uppercase;">Select a Skin</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Laptop mockup -->
+            <div id="laptop-mockup" class="mockup-wrap" style="position:relative;display:none;">
+              <svg width="380" height="280" viewBox="0 0 380 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Screen body -->
+                <rect x="30" y="10" width="320" height="210" rx="8" fill="#1a1a1a" stroke="#444" stroke-width="1.5"/>
+                <rect x="36" y="16" width="308" height="198" rx="5" fill="#111"/>
+                <!-- Screen -->
+                <rect x="40" y="20" width="300" height="190" rx="3" fill="#1e1e2e"/>
+                <!-- Camera -->
+                <circle cx="190" cy="14" r="3" fill="#333"/>
+                <!-- Base -->
+                <path d="M5 224 L20 220 L360 220 L375 224 L380 240 L0 240 Z" fill="#2a2a2a" stroke="#444" stroke-width="1"/>
+                <rect x="140" y="220" width="100" height="4" rx="2" fill="#333"/>
+              </svg>
+              <!-- Skin layer -->
+              <div id="laptop-skin-layer" style="position:absolute;top:20px;left:40px;width:300px;height:190px;border-radius:3px;overflow:hidden;z-index:5;transition:all 0.4s;background:linear-gradient(135deg,#D4AF37 0%,#f0d060 50%,#b8962e 100%);opacity:0.9;">
+                <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+                  <span style="font-family:'Playfair Display',serif;font-size:0.8rem;color:rgba(255,255,255,0.7);letter-spacing:0.2em;text-transform:uppercase;">Select a Skin</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skin Panel -->
+        <div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--deep);margin-bottom:8px;">Choose Your Design</h3>
+          <p style="font-size:0.85rem;color:var(--mid);margin-bottom:24px;">Click any swatch to preview it live on your device.</p>
+
+          <div class="skin-swatches" id="skin-grid">
+            <!-- Swatches generated by JS -->
+          </div>
+
+          <div class="price-tag">
+            <span class="price-main" id="customizer-price">₹499</span>
+            <span class="price-orig">₹799</span>
+            <span class="price-save">Save 38%</span>
+          </div>
+
+          <div style="background:var(--bg);padding:16px;margin-bottom:24px;border-left:3px solid var(--gold);">
+            <p style="font-size:0.8rem;color:var(--mid);line-height:1.7;">✓ Precision-cut for your device &nbsp;|&nbsp; ✓ Bubble-free vinyl &nbsp;|&nbsp; ✓ Residue-free removal</p>
+          </div>
+
+          <button class="add-cart-btn" onclick="addToCart('Custom Skin')">Add to Cart — ₹499</button>
+          <button class="wishlist-btn">♡ Save to Wishlist</button>
+
+          <!-- Material selector -->
+          <div style="margin-top:28px;">
+            <p style="font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:var(--mid);margin-bottom:12px;">Finish Type</p>
+            <div style="display:flex;gap:10px;">
+              <button class="filter-chip active" onclick="this.parentElement.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Matte</button>
+              <button class="filter-chip" onclick="this.parentElement.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Glossy</button>
+              <button class="filter-chip" onclick="this.parentElement.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));this.classList.add('active')">Textured</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testi-section">
+    <div style="text-align:center;" class="fade-up">
+      <p class="section-label">Customer Love</p>
+      <h2 class="section-title">What They're Saying</h2>
+      <div class="gold-line" style="margin:20px auto;"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The MacBook Pro skin is absolutely stunning. The gold marble finish is exactly what I wanted — premium, eye-catching, and fits perfectly with zero bubbles."</p>
+        <div class="testi-author">Arjun Sharma</div>
+        <div class="testi-device">MacBook Pro 16" M3 · Gold Marble</div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Ordered for my iPhone 15 Pro Max. Application was super easy and the skin looks like it was made for the phone. Ports are perfectly aligned!"</p>
+        <div class="testi-author">Priya Mehta</div>
+        <div class="testi-device">iPhone 15 Pro Max · Carbon Black</div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Got the Galaxy S25 Ultra skin and it transformed my phone. High quality vinyl, no residue when I removed it. Will definitely order again."</p>
+        <div class="testi-author">Rohit Verma</div>
+        <div class="testi-device">Galaxy S25 Ultra · Navy Blue</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST SECTION -->
+  <div class="trust-section">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <div class="trust-icon">🚚</div>
+        <div class="trust-label">Free Delivery Above ₹999</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">↩️</div>
+        <div class="trust-label">15-Day Easy Returns</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🔒</div>
+        <div class="trust-label">100% Secure Payments</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🏆</div>
+        <div class="trust-label">50,000+ Happy Customers</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">📞</div>
+        <div class="trust-label">24/7 Customer Support</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div style="background:var(--gold);padding:60px 48px;text-align:center;" id="contact">
+    <p style="font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:12px;">Stay in the loop</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:2.2rem;color:white;font-weight:700;margin-bottom:8px;">Exclusive Drops &amp; Offers</h2>
+    <p style="color:rgba(255,255,255,0.8);margin-bottom:28px;font-size:0.9rem;">Be the first to know about new designs and seasonal sales.</p>
+    <div style="display:flex;gap:0;max-width:460px;margin:0 auto;">
+      <input type="email" placeholder="Your email address" style="flex:1;padding:16px 20px;border:none;font-size:0.85rem;outline:none;font-family:'Jost',sans-serif;">
+      <button onclick="subscribe()" style="background:var(--deep);color:white;padding:16px 28px;border:none;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;cursor:pointer;white-space:nowrap;">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Prime <span>Skin</span> Hub</div>
+        <p class="footer-desc">India's premier destination for ultra-premium device skins. Crafted with precision. Designed for the elite.</p>
+        <div class="footer-social">
+          <a class="soc-btn" href="#" title="Instagram">IG</a>
+          <a class="soc-btn" href="#" title="Facebook">FB</a>
+          <a class="soc-btn" href="#" title="WhatsApp">WA</a>
+          <a class="soc-btn" href="#" title="YouTube">YT</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="#" onclick="switchCategory('mobiles');document.getElementById('brands').scrollIntoView()">Mobile Skins</a>
+        <a href="#" onclick="switchCategory('laptops');document.getElementById('brands').scrollIntoView()">Laptop Skins</a>
+        <a href="#customizer">Custom Designs</a>
+        <a href="#">New Arrivals</a>
+        <a href="#">Best Sellers</a>
+        <a href="#">Sale</a>
+      </div>
+      <div class="footer-col">
+        <h4>Brands</h4>
+        <a href="#">Apple</a>
+        <a href="#">Samsung</a>
+        <a href="#">Redmi / Xiaomi</a>
+        <a href="#">HP</a>
+        <a href="#">OnePlus</a>
+        <a href="#">Realme</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <a href="#">How to Apply</a>
+        <a href="#">Shipping Policy</a>
+        <a href="#">Returns & Refunds</a>
+        <a href="#">Track Order</a>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQs</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Prime Skin Hub. All rights reserved. Made with ♥ in India.</div>
+      <div class="footer-pay">
+        <span class="pay-badge">UPI</span>
+        <span class="pay-badge">Cards</span>
+        <span class="pay-badge">Net Banking</span>
+        <span class="pay-badge">EMI</span>
+        <span class="pay-badge">COD</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- PRODUCT PAGE -->
+<div id="product-page" class="page">
+  <div class="product-page">
+    <div class="product-header">
+      <div class="product-header-inner">
+        <div class="breadcrumb">
+          <a onclick="showPage('home')">Home</a>
+          <span class="breadcrumb-sep">/</span>
+          <a id="breadcrumb-brand">Brand</a>
+          <span class="breadcrumb-sep">/</span>
+          <span style="color:var(--gold);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;" id="breadcrumb-model">Model</span>
+        </div>
+        <h1 id="product-page-title">Model Skins</h1>
+        <p id="product-page-sub">Premium precision-cut skins for your device</p>
+      </div>
+    </div>
+
+    <div class="product-grid-section">
+      <!-- Filter bar -->
+      <div class="filter-bar">
+        <button class="filter-chip active" onclick="filterSkins('all',this)">All Designs</button>
+        <button class="filter-chip" onclick="filterSkins('abstract',this)">Abstract</button>
+        <button class="filter-chip" onclick="filterSkins('marble',this)">Marble</button>
+        <button class="filter-chip" onclick="filterSkins('carbon',this)">Carbon</button>
+        <button class="filter-chip" onclick="filterSkins('nature',this)">Nature</button>
+        <button class="filter-chip" onclick="filterSkins('minimal',this)">Minimal</button>
+        <span class="result-count" id="result-count">Showing 12 designs</span>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-cards" id="product-cards-grid">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Full customizer CTA -->
+      <div style="text-align:center;margin-top:60px;padding:60px;background:var(--deep);border-radius:2px;">
+        <p style="font-size:0.72rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Can't Find What You Want?</p>
+        <h3 style="font-family:'Playfair Display',serif;font-size:2rem;color:white;margin-bottom:12px;">Create a Custom Skin</h3>
+        <p style="color:rgba(255,255,255,0.6);margin-bottom:28px;font-size:0.9rem;">Upload your own design or photo and we'll craft a perfect skin just for you.</p>
+        <button onclick="showPage('home');setTimeout(()=>document.getElementById('customizer').scrollIntoView({behavior:'smooth'}),100)" style="background:var(--gold);color:white;padding:16px 48px;border:none;font-size:0.78rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;cursor:pointer;">Customise Now</button>
+      </div>
+    </div>
+    <footer style="background:#1a1a1a;padding:30px 48px;">
+      <div style="max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <div style="font-family:'Playfair Display',serif;font-size:1.2rem;color:white;">Prime <span style="color:var(--gold)">Skin</span> Hub</div>
+        <div style="font-size:0.78rem;color:rgba(255,255,255,0.3);">© 2025 Prime Skin Hub. All rights reserved.</div>
+        <button onclick="showPage('home')" style="background:var(--gold);color:white;padding:10px 24px;border:none;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;">← Back to Home</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">✓ Added to cart successfully</div>
+
+<script>
+// ══════════════════════════════════════
+// SLIDER
+// ══════════════════════════════════════
+let currentSlide = 0;
+const totalSlides = 4;
+let sliderInterval;
+let progressInterval;
+let progressVal = 0;
+
+function goToSlide(n) {
+  document.querySelectorAll('.slide')[currentSlide].classList.remove('active');
+  document.querySelectorAll('.dot')[currentSlide].classList.remove('active');
+  currentSlide = n;
+  document.querySelectorAll('.slide')[currentSlide].classList.add('active');
+  document.querySelectorAll('.dot')[currentSlide].classList.add('active');
+  resetProgress();
+}
+
+function nextSlide() {
+  goToSlide((currentSlide + 1) % totalSlides);
+}
+
+function resetProgress() {
+  progressVal = 0;
+  document.getElementById('slider-progress').style.width = '0%';
+  clearInterval(progressInterval);
+  progressInterval = setInterval(() => {
+    progressVal += 0.33;
+    document.getElementById('slider-progress').style.width = progressVal + '%';
+    if (progressVal >= 100) clearInterval(progressInterval);
+  }, 16);
+}
+
+sliderInterval = setInterval(nextSlide, 5000);
+resetProgress();
+
+// ══════════════════════════════════════
+// NAVBAR SCROLL
+// ══════════════════════════════════════
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ══════════════════════════════════════
+// FADE-UP OBSERVER
+// ══════════════════════════════════════
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ══════════════════════════════════════
+// PAGE ROUTING
+// ══════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  if (name === 'home') {
+    document.getElementById('home-page').classList.add('active');
+    window.scrollTo(0, 0);
+  } else if (name === 'product') {
+    document.getElementById('product-page').classList.add('active');
+    window.scrollTo(0, 0);
+  }
+}
+
+// ══════════════════════════════════════
+// CATEGORY TABS
+// ══════════════════════════════════════
+function switchCategory(cat) {
+  document.querySelectorAll('.brand-tab').forEach((t, i) => {
+    t.classList.toggle('active', (i === 0 && cat === 'mobiles') || (i === 1 && cat === 'laptops'));
+  });
+  document.getElementById('panel-mobiles').classList.toggle('active', cat === 'mobiles');
+  document.getElementById('panel-laptops').classList.toggle('active', cat === 'laptops');
+}
+
+// ══════════════════════════════════════
+// OPEN MODEL PAGE
+// ══════════════════════════════════════
+const skinImages = [
+  { url: 'https://i.postimg.cc/XJNS6SHz/file-00000000212871faaaf70b29a67410af.png', name: 'Golden Marble', cat: 'marble' },
+  { url: 'https://i.postimg.cc/bvTWTVyn/file-00000000715c71fab5b8d7066335f106.png', name: 'Luminous Flow', cat: 'abstract' },
+  { url: 'https://i.postimg.cc/5t1D8WVH/file-0000000080fc7207bbda23f413a912c4.png', name: 'Neon Bliss', cat: 'abstract' },
+  { url: 'https://i.postimg.cc/XJNS6SHz/file-00000000212871faaaf70b29a67410af.png', name: 'Gold Edition', cat: 'minimal' },
+  { url: 'https://i.postimg.cc/bvTWTVyn/file-00000000715c71fab5b8d7066335f106.png', name: 'Cosmic Dream', cat: 'nature' },
+  { url: 'https://i.postimg.cc/5t1D8WVH/file-0000000080fc7207bbda23f413a912c4.png', name: 'Electric Storm', cat: 'abstract' },
+];
+
+const solidSkins = [
+  { color: 'linear-gradient(135deg,#1a1a2e 0%,#16213e 100%)', name: 'Midnight Navy', cat: 'minimal', price: 349 },
+  { color: 'linear-gradient(135deg,#2d2d2d 0%,#1a1a1a 100%)', name: 'Carbon Black', cat: 'carbon', price: 349 },
+  { color: 'linear-gradient(135deg,#D4AF37 0%,#b8962e 100%)', name: 'Pure Gold', cat: 'minimal', price: 399 },
+  { color: 'linear-gradient(135deg,#c0392b 0%,#96281b 100%)', name: 'Crimson Red', cat: 'minimal', price: 349 },
+  { color: 'linear-gradient(135deg,#27ae60 0%,#1e8449 100%)', name: 'Forest Green', cat: 'nature', price: 349 },
+  { color: 'linear-gradient(135deg,#8e44ad 0%,#6c3483 100%)', name: 'Royal Violet', cat: 'abstract', price: 369 },
+];
+
+let currentModel = '';
+let currentBrand = '';
+let allSkinData = [];
+
+function openModel(brand, model) {
+  currentModel = model;
+  currentBrand = brand;
+
+  const brandNames = {
+    'apple-mobile': 'Apple iPhone',
+    'samsung-mobile': 'Samsung Galaxy',
+    'redmi-mobile': 'Redmi / Xiaomi',
+    'apple-laptop': 'Apple MacBook',
+    'samsung-laptop': 'Samsung Galaxy Book',
+    'hp-laptop': 'HP Laptops'
+  };
+
+  document.getElementById('breadcrumb-brand').textContent = brandNames[brand] || brand;
+  document.getElementById('breadcrumb-model').textContent = model;
+  document.getElementById('product-page-title').textContent = model + ' Skins';
+  document.getElementById('product-page-sub').textContent = `Premium precision-cut skins for ${model}`;
+
+  // Build product grid
+  allSkinData = [
+    ...skinImages.map((s, i) => ({ type: 'image', ...s, price: 449 + i * 50 })),
+    ...solidSkins
+  ];
+  renderProductCards(allSkinData);
+
+  showPage('product');
+}
+
+function renderProductCards(skins) {
+  const grid = document.getElementById('product-cards-grid');
+  document.getElementById('result-count').textContent = `Showing ${skins.length} designs`;
+  grid.innerHTML = skins.map((s, i) => `
+    <div class="product-card">
+      <div class="product-card-img" style="${s.type === 'image' ? '' : 'background:var(--bg);'}">
+        ${s.type === 'image'
+          ? `<img src="${s.url}" alt="${s.name}" style="object-fit:contain;width:100%;height:100%;padding:10px;">`
+          : `<div style="width:100%;height:100%;background:${s.color};"></div>`
+        }
+        ${i < 3 ? '<span style="position:absolute;top:12px;left:12px;background:var(--gold);color:white;font-size:0.6rem;letter-spacing:0.1em;padding:3px 10px;font-weight:700;">BESTSELLER</span>' : ''}
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-name">${s.name}</div>
+        <div class="product-card-sub">${currentModel} · ${s.cat ? s.cat.charAt(0).toUpperCase() + s.cat.slice(1) : 'Design'}</div>
+        <div class="product-card-price">₹${s.price || 449}</div>
+        <button class="quick-add" onclick="addToCart('${s.name}')">Add to Cart</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterSkins(cat, btn) {
+  document.querySelectorAll('.filter-bar .filter-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat === 'all' ? allSkinData : allSkinData.filter(s => s.cat === cat);
+  renderProductCards(filtered);
+}
+
+// ══════════════════════════════════════
+// CUSTOMIZER
+// ══════════════════════════════════════
+const custSkins = [
+  { bg: 'https://i.postimg.cc/XJNS6SHz/file-00000000212871faaaf70b29a67410af.png', label: 'Golden Marble', price: '₹499', isImg: true },
+  { bg: 'https://i.postimg.cc/bvTWTVyn/file-00000000715c71fab5b8d7066335f106.png', label: 'Luminous Flow', price: '₹449', isImg: true },
+  { bg: 'https://i.postimg.cc/5t1D8WVH/file-0000000080fc7207bbda23f413a912c4.png', label: 'Neon Bliss', price: '₹449', isImg: true },
+  { bg: 'linear-gradient(135deg,#1a1a2e,#16213e)', label: 'Midnight Navy', price: '₹349', isImg: false },
+  { bg: 'linear-gradient(135deg,#D4AF37,#b8962e)', label: 'Pure Gold', price: '₹399', isImg: false },
+  { bg: 'linear-gradient(135deg,#2d2d2d,#1a1a1a)', label: 'Carbon Black', price: '₹349', isImg: false },
+];
+
+function buildSwatches() {
+  const grid = document.getElementById('skin-grid');
+  grid.innerHTML = custSkins.map((s, i) => `
+    <div class="swatch ${i===0?'active':''}" onclick="applySkin(${i}, this)">
+      ${s.isImg
+        ? `<img src="${s.bg}" alt="${s.label}">`
+        : `<div style="width:100%;aspect-ratio:1;background:${s.bg};"></div>`
+      }
+      <div class="swatch-label">${s.label}</div>
+    </div>
+  `).join('');
+  applySkinById(0);
+}
+
+function applySkin(idx, el) {
+  document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  applySkinById(idx);
+  document.getElementById('customizer-price').textContent = custSkins[idx].price;
+}
+
+let currentDevice = 'phone';
+function applySkinById(idx) {
+  const s = custSkins[idx];
+  const phoneLayer = document.getElementById('phone-skin-layer');
+  const laptopLayer = document.getElementById('laptop-skin-layer');
+  const layers = [phoneLayer, laptopLayer];
+  layers.forEach(layer => {
+    if (!layer) return;
+    if (s.isImg) {
+      layer.style.background = 'none';
+      layer.style.backgroundImage = `url(${s.bg})`;
+      layer.style.backgroundSize = 'cover';
+      layer.style.backgroundPosition = 'center';
+      layer.innerHTML = '';
+    } else {
+      layer.style.background = s.bg;
+      layer.style.backgroundImage = '';
+      layer.innerHTML = '';
+    }
+  });
+}
+
+function switchDevice(d) {
+  currentDevice = d;
+  document.querySelectorAll('.dev-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('phone-mockup').style.display = d === 'phone' ? 'block' : 'none';
+  document.getElementById('laptop-mockup').style.display = d === 'laptop' ? 'block' : 'none';
+}
+
+buildSwatches();
+
+// ══════════════════════════════════════
+// CART
+// ══════════════════════════════════════
+let cartCount = 0;
+function addToCart(name) {
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  const toast = document.getElementById('toast');
+  toast.textContent = `✓ "${name}" added to cart`;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function toggleCart() {
+  const toast = document.getElementById('toast');
+  toast.textContent = cartCount > 0 ? `🛒 ${cartCount} item(s) in your cart` : '🛒 Your cart is empty';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ══════════════════════════════════════
+// NEWSLETTER
+// ══════════════════════════════════════
+function subscribe() {
+  const toast = document.getElementById('toast');
+  toast.textContent = '✓ You\'re subscribed! Check your inbox.';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ══════════════════════════════════════
+// MOBILE MENU
+// ══════════════════════════════════════
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  if (links) {
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.display = 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '70px';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.background = 'white';
+      links.style.padding = '20px';
+      links.style.borderBottom = '1px solid var(--light)';
+      links.style.zIndex = '999';
+    }
+  }
+}
+</script>
+</body>
+</html>
